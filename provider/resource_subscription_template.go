@@ -147,7 +147,7 @@ func (r *subscriptionTemplateResource) Update(ctx context.Context, req resource.
 	if !plan.Name.Equal(state.Name) {
 		tmpl.Name = plan.Name.ValueString()
 	}
-	if !plan.TemplateJSON.IsNull() {
+	if !plan.TemplateJSON.IsNull() && !plan.TemplateJSON.IsUnknown() {
 		var cfg any
 		if err := json.Unmarshal([]byte(plan.TemplateJSON.ValueString()), &cfg); err != nil {
 			resp.Diagnostics.AddError("Invalid template_json", err.Error())
@@ -155,7 +155,7 @@ func (r *subscriptionTemplateResource) Update(ctx context.Context, req resource.
 		}
 		tmpl.TemplateJSON = cfg
 	}
-	if !plan.EncodedYaml.IsNull() {
+	if !plan.EncodedYaml.IsNull() && !plan.EncodedYaml.IsUnknown() {
 		tmpl.EncodedTemplateYaml = plan.EncodedYaml.ValueString()
 	}
 	updated, err := r.client.UpdateSubscriptionTemplate(ctx, tmpl)
