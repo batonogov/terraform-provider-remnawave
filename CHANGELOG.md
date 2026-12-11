@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.15.2](https://github.com/batonogov/terraform-provider-remnawave/compare/v1.15.1...v1.15.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** bump golang.org/x/net to v0.64.0 and Go to 1.26.12 ([#301](https://github.com/batonogov/terraform-provider-remnawave/issues/301)) ([02a80f6](https://github.com/batonogov/terraform-provider-remnawave/commit/02a80f6483411a6316eb5b6b35a553ffb34f0e65))
+* skip unknown subscription template content on update ([#300](https://github.com/batonogov/terraform-provider-remnawave/issues/300)) ([09fc5c5](https://github.com/batonogov/terraform-provider-remnawave/commit/09fc5c59f1f52c910c60fc5ed1213fb2297fcff2))
+
 ## [1.15.1](https://github.com/batonogov/terraform-provider-remnawave/compare/v1.15.0...v1.15.1) (2026-11-21)
 
 
