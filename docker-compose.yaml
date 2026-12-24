@@ -37,7 +37,7 @@ services:
     restart: unless-stopped
 
   remnawave-db:
-    image: postgres:18.4-alpine@sha256:9a8afca54e7861fd90fab5fdf4c42477a6b1cb7d293595148e674e0a3181de15
+    image: postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
     container_name: remnawave-test-db
     environment:
       POSTGRES_USER: postgres
@@ -51,7 +51,7 @@ services:
     restart: unless-stopped
 
   remnawave-redis:
-    image: valkey/valkey:9-alpine@sha256:a35428eba9043cc0b79dbe54100f0c92784f2de00ad09b01182bfb1c5c83d1bd
+    image: valkey/valkey:9-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
     container_name: remnawave-test-redis
     healthcheck:
       test: ["CMD", "valkey-cli", "ping"]
